@@ -92,7 +92,3 @@ function dominantDirection (text){
     return maxDirection.direction;
    
 }
-
-console.log(dominantDirection("Hello!"));
-
-console.log(dominantDirection("Hey, مساء الخير"));
