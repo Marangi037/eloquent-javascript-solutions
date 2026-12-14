@@ -1,5 +1,5 @@
 class Group {
-    constructor(values){
+    constructor(values = []){
         this.values = values;
     }
     add (value) {
@@ -21,15 +21,18 @@ class Group {
         let index = this.values.indexOf(value);
         return index >- 1 ? true : false;
     }
+    
     static from (iterable){
-        let from = iterable[0];
-        let to = iterable[1];
-        let array = [];
-        for (let i = from; i <= to; i++){
-            array.push(i);
+        let group = new Group;
+        for (let item in iterable){
+            group.add(item);
         }
-        return new Group(array);
+        return group;
     }
+    [Symbol.iterator] = function() {
+        return new groupIterator(this)
+    }
+    
 }
 /* 
 let group = Group.from([1, 10]);
@@ -37,3 +40,21 @@ let group = Group.from([1, 10]);
 group.add(11);
 group.delete(10);
 console.log(group.has(10)); */
+
+
+// making th group iterable
+
+class groupIterator{
+    constructor(members){
+        this.members = members;
+        this.position = 0;
+    }
+    next() {
+        if( this.position >= this.members.length){
+            return {done: true};
+        }
+        let result =  { value: this.members[this.position], done: false}
+        this.position++;
+        return result;
+    }
+}
